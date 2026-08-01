@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import Loader from './components/Loader/Loader'
-import StarField from './components/StarField/StarField'
+import AnimatedBackground from './components/AnimatedBackground/AnimatedBackground'
 import Navbar from './components/Navbar/Navbar'
 import Hero from './components/Hero/Hero'
 import About from './components/About/About'
@@ -43,7 +43,7 @@ export default function App() {
   return (
     <>
       <Loader />
-      <StarField />
+      <AnimatedBackground />
       <Navbar />
       <main id="top">
         <Hero />

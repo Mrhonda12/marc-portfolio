@@ -1,0 +1,221 @@
+/* ─────────────────────────────────────────────
+   AnimatedBackground — deep-space starfield
+   ─────────────────────────────────────────────
+
+   SEAMLESS LOOP MATH
+   Each star layer uses inset:-120% so it extends ~3× the viewport.
+   The drift keyframe translateY matches the layer's background-size height
+   exactly, so when the animation loops the tiled pattern is perfectly aligned
+   and there is no visible jump.
+
+   Layer 1: bg-size 480×380 → driftY  380px  /  70s
+   Layer 2: bg-size 680×540 → driftY -540px  / 120s  (upward)
+   Layer 3: bg-size 920×720 → driftY  720px  / 190s
+   Layer 4: bg-size 1200×900→ driftY -900px  / 280s  (upward) + twinkle
+────────────────────────────────────────────── */
+
+/* ── Base container ── */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  /* Deep space base — very slightly blue-tinted black */
+  background: radial-gradient(ellipse 120% 80% at 50% 0%, #050d1c 0%, #030810 60%, #020609 100%);
+}
+
+/* ── Nebula layer 1 — electric blue/indigo upper glow ── */
+.nebula {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 1500px 750px at 12% -8%,  rgba(29, 78, 216, 0.22)  0%, transparent 70%),
+    radial-gradient(ellipse 1000px 600px at 88%  6%,  rgba(17, 50, 160, 0.18)  0%, transparent 70%),
+    radial-gradient(ellipse  700px 500px at 50% 92%,  rgba(6, 182, 212, 0.08)  0%, transparent 70%);
+  animation: nebulaPulse 14s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+/* ── Nebula layer 2 — soft purple accent, counter-phased ── */
+.nebula2 {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 900px 500px at 72% 42%,  rgba(88, 28, 135, 0.09)  0%, transparent 70%),
+    radial-gradient(ellipse 600px 400px at 28% 58%,  rgba(6, 182, 212, 0.06)  0%, transparent 70%),
+    radial-gradient(ellipse 800px 350px at 50% 30%,  rgba(29, 78, 216, 0.07)  0%, transparent 70%);
+  animation: nebulaPulse 20s ease-in-out infinite alternate-reverse;
+  opacity: 0.7;
+  will-change: transform, opacity;
+}
+
+@keyframes nebulaPulse {
+  from { opacity: 0.65; transform: scale(1); }
+  to   { opacity: 1;    transform: scale(1.035); }
+}
+
+/* ── Star container ── */
+.stars { position: absolute; inset: 0; }
+
+/* Shared star-layer base */
+.layer {
+  position: absolute;
+  inset: -120%;          /* extends ~3× viewport so edges never show */
+  background-repeat: repeat;
+  will-change: transform;
+}
+
+/* ══════════════════════════════════════════════
+   LAYER 1 — Tiny stars (most dense, 20 pts)
+   bg-size: 480×380  |  drift: +380px Y / 70s
+══════════════════════════════════════════════ */
+.layer1 {
+  background-image:
+    radial-gradient(0.8px 0.8px at  5%  8%,  rgba(255,255,255,0.90) 0%, transparent 100%),
+    radial-gradient(0.9px 0.9px at 12% 22%,  rgba(210,228,255,0.75) 0%, transparent 100%),
+    radial-gradient(0.7px 0.7px at 19%  5%,  rgba(255,255,255,0.80) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 27% 35%,  rgba(190,215,255,0.65) 0%, transparent 100%),
+    radial-gradient(1.0px 1.0px at 34% 18%,  rgba(255,255,255,0.72) 0%, transparent 100%),
+    radial-gradient(0.7px 0.7px at 41% 55%,  rgba(210,228,255,0.68) 0%, transparent 100%),
+    radial-gradient(0.9px 0.9px at 48% 12%,  rgba(255,255,255,0.85) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 55% 78%,  rgba(190,215,255,0.70) 0%, transparent 100%),
+    radial-gradient(0.7px 0.7px at 62% 30%,  rgba(255,255,255,0.75) 0%, transparent 100%),
+    radial-gradient(1.0px 1.0px at 69% 48%,  rgba(210,228,255,0.62) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 76% 15%,  rgba(255,255,255,0.82) 0%, transparent 100%),
+    radial-gradient(0.9px 0.9px at 83% 65%,  rgba(190,215,255,0.70) 0%, transparent 100%),
+    radial-gradient(0.7px 0.7px at 90% 42%,  rgba(255,255,255,0.65) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at  3% 70%,  rgba(210,228,255,0.75) 0%, transparent 100%),
+    radial-gradient(1.0px 1.0px at 22% 88%,  rgba(255,255,255,0.72) 0%, transparent 100%),
+    radial-gradient(0.7px 0.7px at 45% 92%,  rgba(190,215,255,0.60) 0%, transparent 100%),
+    radial-gradient(0.9px 0.9px at 68% 10%,  rgba(255,255,255,0.80) 0%, transparent 100%),
+    radial-gradient(0.8px 0.8px at 82% 85%,  rgba(210,228,255,0.65) 0%, transparent 100%),
+    radial-gradient(0.7px 0.7px at  8% 50%,  rgba(255,255,255,0.70) 0%, transparent 100%),
+    radial-gradient(1.0px 1.0px at 97% 80%,  rgba(190,215,255,0.75) 0%, transparent 100%);
+  background-size: 480px 380px;
+  opacity: 0.65;
+  animation: drift1 70s linear infinite;
+}
+
+/* ══════════════════════════════════════════════
+   LAYER 2 — Small stars (15 pts, upward drift)
+   bg-size: 680×540  |  drift: −540px Y / 120s
+══════════════════════════════════════════════ */
+.layer2 {
+  background-image:
+    radial-gradient(1.0px 1.0px at  7% 15%,  rgba(215,232,255,0.80) 0%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 18% 40%,  rgba(255,255,255,0.70) 0%, transparent 100%),
+    radial-gradient(0.9px 0.9px at 30%  8%,  rgba(190,218,255,0.75) 0%, transparent 100%),
+    radial-gradient(1.0px 1.0px at 42% 60%,  rgba(255,255,255,0.65) 0%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 55% 25%,  rgba(215,232,255,0.80) 0%, transparent 100%),
+    radial-gradient(1.0px 1.0px at 65% 75%,  rgba(255,255,255,0.70) 0%, transparent 100%),
+    radial-gradient(0.9px 0.9px at 75% 38%,  rgba(190,218,255,0.62) 0%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 85% 18%,  rgba(255,255,255,0.75) 0%, transparent 100%),
+    radial-gradient(1.0px 1.0px at 95% 55%,  rgba(215,232,255,0.65) 0%, transparent 100%),
+    radial-gradient(0.9px 0.9px at 12% 82%,  rgba(255,255,255,0.70) 0%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 28% 95%,  rgba(190,218,255,0.60) 0%, transparent 100%),
+    radial-gradient(1.0px 1.0px at 50% 45%,  rgba(255,255,255,0.65) 0%, transparent 100%),
+    radial-gradient(1.0px 1.0px at 70% 88%,  rgba(215,232,255,0.70) 0%, transparent 100%),
+    radial-gradient(0.9px 0.9px at 88% 70%,  rgba(255,255,255,0.60) 0%, transparent 100%),
+    radial-gradient(1.1px 1.1px at 20% 55%,  rgba(190,218,255,0.75) 0%, transparent 100%);
+  background-size: 680px 540px;
+  opacity: 0.50;
+  animation: drift2 120s linear infinite;
+}
+
+/* ══════════════════════════════════════════════
+   LAYER 3 — Medium stars (10 pts, slow)
+   bg-size: 920×720  |  drift: +720px Y / 190s
+══════════════════════════════════════════════ */
+.layer3 {
+  background-image:
+    radial-gradient(1.3px 1.3px at 10% 20%,  rgba(225,240,255,0.85) 0%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 25% 55%,  rgba(255,255,255,0.90) 0%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 40% 10%,  rgba(205,228,255,0.80) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 60% 40%,  rgba(255,255,255,0.88) 0%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 78% 70%,  rgba(225,240,255,0.82) 0%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 90% 25%,  rgba(255,255,255,0.90) 0%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 35% 80%,  rgba(205,228,255,0.75) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 55% 15%,  rgba(255,255,255,0.88) 0%, transparent 100%),
+    radial-gradient(1.3px 1.3px at 80% 50%,  rgba(225,240,255,0.82) 0%, transparent 100%),
+    radial-gradient(1.4px 1.4px at 15% 65%,  rgba(255,255,255,0.90) 0%, transparent 100%);
+  background-size: 920px 720px;
+  opacity: 0.42;
+  animation: drift3 190s linear infinite;
+}
+
+/* ══════════════════════════════════════════════
+   LAYER 4 — Bright hero stars (6 pts, glow + twinkle)
+   bg-size: 1200×900 |  drift: −900px Y / 280s
+══════════════════════════════════════════════ */
+.layer4 {
+  background-image:
+    radial-gradient(2.0px 2.0px at 20% 30%, rgba(255,255,255,1.0) 0%, rgba(180,215,255,0.28) 55%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 50% 10%, rgba(255,255,255,1.0) 0%, rgba(160,205,255,0.30) 55%, transparent 100%),
+    radial-gradient(2.0px 2.0px at 75% 55%, rgba(255,255,255,1.0) 0%, rgba(180,215,255,0.25) 55%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 90% 80%, rgba(255,255,255,0.95) 0%, rgba(160,205,255,0.28) 55%, transparent 100%),
+    radial-gradient(2.0px 2.0px at 35% 70%, rgba(255,255,255,1.0) 0%, rgba(180,215,255,0.25) 55%, transparent 100%),
+    radial-gradient(2.5px 2.5px at 65% 25%, rgba(255,255,255,0.95) 0%, rgba(160,205,255,0.28) 55%, transparent 100%);
+  background-size: 1200px 900px;
+  animation: drift4 280s linear infinite, twinkle 7s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0%,  100% { opacity: 0.45; }
+  33%        { opacity: 0.70; }
+  66%        { opacity: 0.38; }
+}
+
+/* ── Drift keyframes — translateY matches background-size height for seamless loop ── */
+@keyframes drift1 {
+  /* layer1 bg-size height = 380px */
+  from { transform: translate(0,     0); }
+  to   { transform: translate(16px,  380px); }
+}
+
+@keyframes drift2 {
+  /* layer2 bg-size height = 540px — upward */
+  from { transform: translate(0,     0); }
+  to   { transform: translate(-22px, -540px); }
+}
+
+@keyframes drift3 {
+  /* layer3 bg-size height = 720px */
+  from { transform: translate(0,    0); }
+  to   { transform: translate(12px, 720px); }
+}
+
+@keyframes drift4 {
+  /* layer4 bg-size height = 900px — upward */
+  from { transform: translate(0,     0); }
+  to   { transform: translate(-14px, -900px); }
+}
+
+/* ── Subtle HUD grid overlay ── */
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(59, 130, 246, 0.014) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 130, 246, 0.014) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+
+/* ─────────────────────────────────────────────
+   REDUCED MOTION — stop all animation.
+   Stars and nebula remain visible but static.
+   Passes WCAG SC 2.3.3 (Animation from Interactions).
+───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .nebula,
+  .nebula2 {
+    animation: none !important;
+    opacity: 0.75;
+    transform: none;
+  }
+
+  .layer1 { animation: none !important; opacity: 0.45; transform: none; }
+  .layer2 { animation: none !important; opacity: 0.35; transform: none; }
+  .layer3 { animation: none !important; opacity: 0.30; transform: none; }
+  .layer4 { animation: none !important; opacity: 0.40; transform: none; }
+}
