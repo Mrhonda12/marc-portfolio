@@ -5,7 +5,7 @@ import styles from './Projects.module.css'
  * Displays a gradient image thumbnail, title, description, tech tags, and links.
  */
 export default function ProjectCard({ project, delay = 0 }) {
-  const { title, category, description, tech, gradient, github, live, featured } = project
+  const { title, category, description, tech, gradient, github, live, featured, githubLabel = 'GitHub ↗', liveLabel = 'Live Demo ↗', showUnavailable = true } = project
 
   return (
     <article
@@ -40,13 +40,13 @@ export default function ProjectCard({ project, delay = 0 }) {
               rel="noopener noreferrer"
               className="btn btn-ghost btn-sm"
             >
-              GitHub ↗
+              {githubLabel}
             </a>
-          ) : (
+          ) : showUnavailable ? (
             <span className={`btn btn-ghost btn-sm ${styles.unavail}`} aria-label="Repo not yet public">
               Repo Soon
             </span>
-          )}
+          ) : null}
 
           {live ? (
             <a
@@ -55,13 +55,13 @@ export default function ProjectCard({ project, delay = 0 }) {
               rel="noopener noreferrer"
               className="btn btn-secondary btn-sm"
             >
-              Live Demo ↗
+              {liveLabel}
             </a>
-          ) : (
+          ) : showUnavailable ? (
             <span className={`btn btn-secondary btn-sm ${styles.unavail}`} aria-label="Demo not yet live">
               Demo Soon
             </span>
-          )}
+          ) : null}
         </div>
       </div>
     </article>

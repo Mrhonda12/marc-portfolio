@@ -1,5 +1,54 @@
 export const projects = [
   {
+    "id": 7,
+    "title": "Nexus",
+    "category": "Cybersecurity training",
+    "description": "An interactive training site with a phishing quiz, beginner security modules, and a simulated monitoring dashboard.",
+    "tech": [
+      "Next.js",
+      "Security awareness",
+      "Simulated alerts"
+    ],
+    "gradient": "linear-gradient(135deg,#083a50,#0e7490 58%,#22d3ee)",
+    "github": "https://github.com/Mrhonda12/nexusinteractivecybersecuritytrainingplatform",
+    "live": "https://nexusinteractivecybersecuritytraini.vercel.app",
+    "liveLabel": "Open training",
+    "featured": true,
+    "showUnavailable": false
+  },
+  {
+    "id": 8,
+    "title": "Windows / Splunk Detection Lab",
+    "category": "Security operations",
+    "description": "A controlled lab using Windows sign-in logs and Splunk to identify repeated failed logins and document the findings in an incident report.",
+    "tech": [
+      "Splunk",
+      "Windows event logs",
+      "Incident reporting"
+    ],
+    "gradient": "linear-gradient(135deg,#172554,#1d4ed8 60%,#60a5fa)",
+    "github": "https://github.com/Mrhonda12/SIEM-Brute-Force-Detection",
+    "githubLabel": "View lab & report",
+    "featured": true,
+    "showUnavailable": false
+  },
+  {
+    "id": 9,
+    "title": "Primal Clash (Beta)",
+    "category": "Game development",
+    "description": "A playable, retro-style dinosaur RPG with turn-based battles, creature collection, and progression.",
+    "tech": [
+      "HTML5",
+      "Turn-based RPG",
+      "Browser game"
+    ],
+    "gradient": "linear-gradient(135deg,#2c1645,#6d28d9 58%,#e879f9)",
+    "live": "https://mrhonda.itch.io/primal-clash",
+    "liveLabel": "Play on itch.io",
+    "featured": true,
+    "showUnavailable": false
+  },
+  {
   id: 1,
   title: "Maya's Treasures",
   category: 'E-Commerce',
