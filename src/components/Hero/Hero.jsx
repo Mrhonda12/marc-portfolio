@@ -2,10 +2,9 @@ import { useState, useEffect } from 'react'
 import styles from './Hero.module.css'
 
 const ROLES = [
+  'Cybersecurity Student',
+  'Security Lab Builder',
   'Web Developer',
-  'Security Enthusiast',
-  'CS Student',
-  'Freelance Builder',
 ]
 
 /* Inline SVG: cinematic orbital interface (Star Wars-inspired without being literal) */
@@ -124,9 +123,9 @@ export default function Hero() {
           </h1>
 
           <p className={`reveal d2 ${styles.sub}`}>
-            I'm Marc Hernandez — a CS student and freelance developer creating clean,
-            fast websites for businesses, churches, and individuals.
-            Security-minded from the start.
+            I'm Marc Hernandez, a cybersecurity student at Moorpark College. I build
+            hands-on projects in threat detection, phishing analysis, and security awareness,
+            alongside my web and game development work.
           </p>
 
           <div className={`reveal d2 ${styles.ctaRow}`}>

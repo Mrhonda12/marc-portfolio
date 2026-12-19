@@ -30,7 +30,7 @@ export default function Navbar() {
           <span className={styles.logoMark} aria-hidden="true">MH</span>
           <div>
             <div className={styles.logoName}>Marc Hernandez</div>
-            <div className={styles.logoSub}>Developer · Security Enthusiast</div>
+            <div className={styles.logoSub}>Cybersecurity Student</div>
           </div>
         </a>
 

@@ -4,6 +4,16 @@
   border-left: 2px solid var(--cyan);
 }
 
+.group + .group {
+  margin-top: 40px;
+}
+
+.groupHeading {
+  margin: 0 0 16px;
+  color: var(--text-bright);
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

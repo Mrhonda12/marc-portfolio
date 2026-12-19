@@ -111,8 +111,8 @@ export const projects = [
     title: 'Phishing Analyzer Tool',
     category: 'Cybersecurity',
     description:
-      'A research tool concept for analyzing suspicious emails and URLs against known phishing indicators, informed by Google Cybersecurity Certificate training.',
-    tech: ['Python', 'Security Research', 'OSINT'],
+      'A Python tool for reviewing suspicious emails and links and flagging common phishing indicators. Built to practice the first pass of phishing triage.',
+    tech: ['Python', 'Phishing analysis', 'Email triage'],
     gradient: 'linear-gradient(135deg, #450a0a 0%, #7f1d1d 55%, #dc2626 100%)',
     github: 'https://github.com/Mrhonda12',
     live: null,

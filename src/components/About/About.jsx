@@ -3,7 +3,7 @@ import styles from './About.module.css'
 const HIGHLIGHTS = [
   { title: 'What I Build',  value: 'Websites · Tools · C++ Projects' },
   { title: 'What I Value',  value: 'Clarity · Reliability · Security' },
-  { title: 'Currently',     value: 'CS Student @ Moorpark College' },
+  { title: 'Currently',     value: 'Cybersecurity Student @ Moorpark College' },
   { title: 'Seeking',       value: 'Internship · Freelance · Entry-level' },
 ]
 
@@ -47,12 +47,10 @@ export default function About() {
           {/* Bio text */}
           <div className={`reveal d2 ${styles.right}`}>
             <p className={styles.bio}>
-              I'm a Computer Science student at{' '}
-              <strong>Moorpark College</strong> with a self-taught mindset and a drive to
-              build things that actually work. I've created websites for{' '}
-              <em>small businesses, churches,</em> and demo applications — always
-              with clean code, honest design, and{' '}
-              <span className={styles.hl}>security baked in from the start</span>.
+              I'm pursuing an associate degree in cybersecurity at{' '}
+              <strong>Moorpark College</strong>. My projects include analyzing Windows
+              sign-in logs in Splunk and building Nexus, an interactive security awareness site.
+              I also build websites for small businesses and community organizations.
             </p>
             <p className={styles.bio}>
               My background spans <strong>React, C++, HTML/CSS/JS</strong>, and
