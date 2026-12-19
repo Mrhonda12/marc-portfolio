@@ -93,7 +93,7 @@ export const projects = [
     tech: ['React', 'Vite', 'CSS Modules'],
     gradient: 'linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 55%, #3b82f6 100%)',
     github: 'https://github.com/Mrhonda12',
-    live: 'https://marc-portfolio-three.vercel.app',
+    live: 'https://marc-portfolio-one.vercel.app',
   },
   {
     id: 5,
